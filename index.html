@@ -1,59 +1,98 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Redeem Code Hub</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  background:#080d14;
-  color:white;
-  font-family:Arial,sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
-  background:#111c29;
-  padding:22px 15px;
-  text-align:center;
-  border-bottom:2px solid #00d9ff;
+
+body {
+  background: #080d14;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-header h1{color:#00d9ff;font-size:27px}
-.status{color:#00ff9d;margin-top:8px;font-size:13px}
-.container{max-width:650px;margin:auto;padding:20px}
-.card{
-  background:#111c29;
-  border:1px solid #087b9c;
-  border-radius:14px;
-  padding:18px;
-  margin:20px 0;
-  text-align:center;
+
+header {
+  background: #111c29;
+  padding: 22px 15px;
+  text-align: center;
+  border-bottom: 2px solid #00d9ff;
 }
-h2{color:#00d9ff;margin-bottom:15px}
-.video{
-  width:100%;
-  aspect-ratio:16/9;
-  border:0;
-  border-radius:10px;
+
+header h1 {
+  color: #00d9ff;
+  font-size: 27px;
 }
-.btn{
-  display:block;
-  padding:16px;
-  margin-top:18px;
-  border-radius:9px;
-  background:#00c9f2;
-  color:#00121b;
-  font-weight:bold;
-  text-decoration:none;
+
+.status {
+  color: #00ff9d;
+  margin-top: 8px;
+  font-size: 13px;
 }
-.whatsapp{background:#13c76a;color:white}
-p{line-height:1.6;color:#c6d5e1}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#8195a8;
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #111c29;
+  border: 1px solid #087b9c;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+h2 {
+  color: #00d9ff;
+  margin-bottom: 15px;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+}
+
+.btn {
+  display: block;
+  padding: 16px;
+  margin-top: 18px;
+  border-radius: 9px;
+  background: #00c9f2;
+  color: #00121b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.whatsapp {
+  background: #13c76a;
+  color: white;
+}
+
+p {
+  line-height: 1.6;
+  color: #c6d5e1;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8195a8;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -65,19 +104,28 @@ footer{
 
   <div class="card">
     <h2>WELCOME GAMERS</h2>
-    <p>Welcome to Redeem Code Hub.
-    Get updates and redeem code information here!</p>
+    <p>
+      Welcome to Redeem Code Hub.
+      Get updates and redeem code information here!
+    </p>
   </div>
 
   <div class="card">
     <h2>WATCH VIDEO</h2>
-    <iframe class="video"
+
+    <iframe
+      class="video"
       src="https://www.youtube.com/embed/xFr6uigsmj8"
+      title="Watch Video"
       allowfullscreen>
     </iframe>
-    <a class="btn"
+
+    <a
+      class="btn"
+      id="redeemButton"
       href="https://earnsio1.top/click/u/566/o/110"
-      target="_blank">
+      target="_blank"
+      rel="noopener noreferrer">
       GET REDEEM CODE
     </a>
   </div>
@@ -85,9 +133,13 @@ footer{
   <div class="card">
     <h2>JOIN OUR WHATSAPP</h2>
     <p>Join our WhatsApp group for updates.</p>
-    <a class="btn whatsapp"
+
+    <a
+      class="btn whatsapp"
+      id="whatsappButton"
       href="https://chat.whatsapp.com/KEwyg4uonMBKa1WKpQMLfX?s=cl&p=a&iam=2"
-      target="_blank">
+      target="_blank"
+      rel="noopener noreferrer">
       JOIN WHATSAPP
     </a>
   </div>
@@ -100,23 +152,89 @@ footer{
 </footer>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBYtA24PGHzHz-1yU3XwOVK1zfmCfvYgtE",
-    authDomain: "redeem-code-hub-f0af5.firebaseapp.com",
-    projectId: "redeem-code-hub-f0af5",
-    storageBucket: "redeem-code-hub-f0af5.firebasestorage.app",
-    messagingSenderId: "868983903836",
-    appId: "1:868983903836:web:348ad571fe7659a729b899"
-  };
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const auth = getAuth(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyBYtA24PGHzHz-1yU3XwOVK1zfmCfvYgtE",
+  authDomain: "redeem-code-hub-f0af5.firebaseapp.com",
+  projectId: "redeem-code-hub-f0af5",
+  storageBucket: "redeem-code-hub-f0af5.firebasestorage.app",
+  messagingSenderId: "868983903836",
+  appId: "1:868983903836:web:348ad571fe7659a729b899"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+function getYouTubeId(link) {
+  try {
+    const url = new URL(link);
+
+    if (url.hostname.includes("youtu.be")) {
+      return url.pathname.slice(1);
+    }
+
+    if (url.pathname.startsWith("/embed/")) {
+      return url.pathname.split("/")[2];
+    }
+
+    if (url.pathname.startsWith("/shorts/")) {
+      return url.pathname.split("/")[2];
+    }
+
+    return url.searchParams.get("v") || "";
+  } catch {
+    return "";
+  }
+}
+
+async function loadSettings() {
+  try {
+    const settingsRef = doc(db, "websiteSettings", "settings");
+    const snapshot = await getDoc(settingsRef);
+
+    if (!snapshot.exists()) {
+      console.log("Website settings not found.");
+      return;
+    }
+
+    const data = snapshot.data();
+
+    if (data.videoLink) {
+      const videoId = getYouTubeId(data.videoLink);
+
+      if (videoId) {
+        document.querySelector(".video").src =
+          "https://www.youtube.com/embed/" + encodeURIComponent(videoId);
+      }
+    }
+
+    if (data.redeemLink) {
+      document.getElementById("redeemButton").href =
+        data.redeemLink;
+    }
+
+    if (data.whatsappLink) {
+      document.getElementById("whatsappButton").href =
+        data.whatsappLink;
+    }
+
+    console.log("Website settings loaded!");
+  } catch (error) {
+    console.error("Settings load failed:", error);
+  }
+}
+
+loadSettings();
 </script>
-  
+
 </body>
 </html>
