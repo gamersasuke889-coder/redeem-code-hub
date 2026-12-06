@@ -65,5 +65,95 @@ a{
     <p class="note">अपने GitHub अकाउंट का पासवर्ड किसी के साथ साझा न करें। यह पेज खुद से लॉगिन सुरक्षा प्रदान नहीं करता।</p>
   </div>
 </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBYtA24PGHzHz-1yU3XwOVK1zfmCfvYgtE",
+  authDomain: "redeem-code-hub-f0af5.firebaseapp.com",
+  projectId: "redeem-code-hub-f0af5",
+  storageBucket: "redeem-code-hub-f0af5.firebasestorage.app",
+  messagingSenderId: "868983903836",
+  appId: "1:868983903836:web:348ad571fe7659a729b899"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const adminUID = "A146HoXrrXV4RyGuKv9BhGH3xIs2";
+
+document.body.innerHTML = `
+<div style="background:#080d18;color:white;padding:20px;min-height:100vh;font-family:Arial">
+<h2 style="color:#00d9ff">Redeem Code Hub Admin</h2>
+<div id="login">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email" style="padding:12px;width:90%;margin:8px 0">
+<input id="password" type="password" placeholder="Password" style="padding:12px;width:90%;margin:8px 0">
+<button id="loginBtn" style="padding:12px;background:#00d9ff">Login</button>
+</div>
+<div id="panel" hidden>
+<h3>Website Settings</h3>
+<p>Video Link</p><input id="video" style="padding:12px;width:90%">
+<p>Redeem Link</p><input id="redeem" style="padding:12px;width:90%">
+<p>WhatsApp Link</p><input id="whatsapp" style="padding:12px;width:90%">
+<br><br>
+<button id="save" style="padding:12px;background:#00d9ff">Save Settings</button>
+<button id="logout" style="padding:12px">Logout</button>
+</div>
+<p id="message"></p>
+</div>`;
+
+const message = document.getElementById("message");
+const settingsRef = doc(db, "websiteSettings", "settings");
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+  } catch (error) {
+    message.textContent = "Login failed. Email ya password check karo.";
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user && user.uid === adminUID) {
+    document.getElementById("login").hidden = true;
+    document.getElementById("panel").hidden = false;
+    const snap = await getDoc(settingsRef);
+    if (snap.exists()) {
+      const data = snap.data();
+      document.getElementById("video").value = data.videoLink || "";
+      document.getElementById("redeem").value = data.redeemLink || "";
+      document.getElementById("whatsapp").value = data.whatsappLink || "";
+    }
+  } else {
+    if (user) await signOut(auth);
+    document.getElementById("login").hidden = false;
+    document.getElementById("panel").hidden = true;
+  }
+});
+
+document.getElementById("save").onclick = async () => {
+  try {
+    await setDoc(settingsRef, {
+      videoLink: document.getElementById("video").value,
+      redeemLink: document.getElementById("redeem").value,
+      whatsappLink: document.getElementById("whatsapp").value
+    }, { merge: true });
+    message.textContent = "Settings saved!";
+  } catch (error) {
+    message.textContent = "Save nahi hua. Firestore rules check karne honge.";
+  }
+};
+
+document.getElementById("logout").onclick = () => signOut(auth);
+  </script>
+  
 </body>
 </html>
