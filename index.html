@@ -99,5 +99,24 @@ footer{
   <p>All Rights Reserved</p>
 </footer>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBYtA24PGHzHz-1yU3XwOVK1zfmCfvYgtE",
+    authDomain: "redeem-code-hub-f0af5.firebaseapp.com",
+    projectId: "redeem-code-hub-f0af5",
+    storageBucket: "redeem-code-hub-f0af5.firebasestorage.app",
+    messagingSenderId: "868983903836",
+    appId: "1:868983903836:web:348ad571fe7659a729b899"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+</script>
+  
 </body>
 </html>
